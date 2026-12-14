@@ -1,0 +1,102 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 28px 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #000000;
+    background-color: #FFFFFF;
+}
+
+.khung-km {
+    width: 860px;
+    max-width: 100%;
+    margin: 0 auto;
+    background-color: #FFFFFF;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+header {
+    padding: 14px;
+    text-align: center;
+    color: #FFFFFF;
+    background-color: #C8102E;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.dai-phu {
+    padding: 7px;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    color: #C8102E;
+    background-color: #FBE3E8;
+}
+
+.bocuc {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+}
+
+.vach-doc {
+    background-color: #E0E0E0;
+}
+
+.cot-trai {
+    padding: 22px 22px 28px 24px;
+}
+
+.cot-phai {
+    padding: 22px 24px 28px 22px;
+}
+
+.anh-sp {
+    float: right;
+    width: 172px;
+    height: auto;
+    margin: 0 0 10px 18px;
+}
+
+.ds-muc {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.ds-muc > li {
+    position: relative;
+    padding-left: 22px;
+}
+
+.ds-muc > li::before {
+    content: "\25A1";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 15px;
+    color: #C8102E;
+}
+
+.ten-muc {
+    font-size: 15px;
+    font-weight: bold;
+    color: #C8102E;
+}
+
+.ds-con {
+    margin: 6px 0 0;
+    padding-left: 26px;
+    list-style-type: disc;
+    line-height: 1.7;
+}
+
+.ds-muc > li + li {
+    margin-top: 14px;
+}
