@@ -1,0 +1,118 @@
+:root {
+    --color-page: #ffffff;
+    --color-header: #2e7d32;
+    --color-title: #ffeb3b;
+    --color-intro: #1b5e20;
+    --color-divider: #e0e6df;
+    --color-card-border: #e0e6df;
+    --color-card-title: #2e7d32;
+    --color-image-border: #2e7d32;
+    --color-text: #444444;
+    --radius-card: 8px;
+    --page-width: 960px;
+    --grid-gap: 18px;
+    --image-height: 150px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-page);
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--color-text);
+}
+
+.page {
+    max-width: var(--page-width);
+    margin: 0 auto;
+}
+
+.page-header {
+    padding: 18px;
+    text-align: center;
+    background-color: var(--color-header);
+}
+
+.page-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--color-title);
+}
+
+.intro-text {
+    margin: 0;
+    padding: 14px 24px;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--color-intro);
+    border-bottom: 1px solid var(--color-divider);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--grid-gap);
+    padding: 20px 24px;
+}
+
+.feature-card {
+    overflow: hidden;
+    background-color: var(--color-page);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-card);
+}
+
+.feature-card img {
+    display: block;
+    width: 100%;
+    height: var(--image-height);
+    object-fit: cover;
+    border-bottom: 3px solid var(--color-image-border);
+}
+
+.card-body {
+    padding: 12px 14px 14px;
+}
+
+.card-title {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--color-card-title);
+}
+
+.card-description {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+@media (max-width: 760px) {
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .page-header {
+        padding: 14px 12px;
+    }
+
+    .page-title {
+        font-size: 20px;
+    }
+
+    .intro-text {
+        padding: 14px 16px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 16px;
+    }
+}
