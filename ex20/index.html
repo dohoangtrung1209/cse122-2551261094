@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 20 – Phòng thí nghiệm hiệu ứng ảnh</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+            <filter id="song" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="1" seed="3" result="noise"></feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="36" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+            </filter>
+        </defs>
+    </svg>
+
+    <main class="lab">
+        <h1 class="visually-hidden">Phòng thí nghiệm hiệu ứng ảnh</h1>
+
+        <!-- 13 radio ẩn giữ trạng thái nút đang chọn (không cần JavaScript) -->
+        <input class="effect-radio" type="radio" name="photo-effect" id="fx-gray" checked>
+        <input class="effect-radio" type="radio" name="photo-effect" id="fx-xray">
+        <input class="effect-radio" type="radio" name="photo-effect" id="fx-invert">
+        <input class="effect-radio" type="radio" name="photo-effect" id="fx-fliph">
+        <input class="effect-radio" type="radio" name="photo-effect" id="fx-flipv">
+        <input class="effect-radio" type="radio" name="photo-effect" id="fx-glow">
+        <input class="effect-radio" type="radio" name="photo-effect" id="fx-shadow">
+        <input class="effect-radio" type="radio" name="photo-effect" id="fx-bold-shadow">
+        <input class="effect-radio" type="radio" name="photo-effect" id="fx-dropshadow">
+        <input class="effect-radio" type="radio" name="photo-effect" id="fx-blur">
+        <input class="effect-radio" type="radio" name="photo-effect" id="fx-wave">
+        <input class="effect-radio" type="radio" name="photo-effect" id="fx-mask">
+        <input class="effect-radio" type="radio" name="photo-effect" id="fx-alpha">
+
+        <!-- Khung trưng bày ảnh -->
+        <figure class="showcase-frame">
+            <img class="showcase-image" src="images/hoahong.gif" alt="Hoa hồng" width="408" height="408">
+            <figcaption class="showcase-caption">Special For You</figcaption>
+        </figure>
+
+        <!-- Thanh điều khiển 13 nút hiệu ứng -->
+        <div class="control-bar" role="group" aria-label="Chọn hiệu ứng cho ảnh">
+            <div class="button-row">
+                <label class="effect-button" for="fx-gray">Gray</label>
+                <label class="effect-button" for="fx-xray">Xray</label>
+                <label class="effect-button" for="fx-invert">Invert</label>
+                <label class="effect-button" for="fx-fliph">FlipH</label>
+                <label class="effect-button" for="fx-flipv">FlipV</label>
+                <label class="effect-button" for="fx-glow">Glow</label>
+                <label class="effect-button" for="fx-shadow">Shadow</label>
+                <label class="effect-button" for="fx-bold-shadow">Bold Shadow</label>
+            </div>
+            <div class="button-row">
+                <label class="effect-button" for="fx-dropshadow">DropShadow</label>
+                <label class="effect-button" for="fx-blur">Blur</label>
+                <label class="effect-button" for="fx-wave">Wave</label>
+                <label class="effect-button" for="fx-mask">Mask</label>
+                <label class="effect-button" for="fx-alpha">Alpha</label>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
