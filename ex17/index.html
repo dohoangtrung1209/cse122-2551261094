@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 17 – Kiểm tra dữ liệu biểu mẫu bằng JavaScript (Form Validation)</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="page">
+        <form class="signup-form" id="signup-form" novalidate>
+            <header class="form-header">
+                <h1 class="form-title">Đăng ký tài khoản</h1>
+                <p class="form-subtitle">Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+            </header>
+
+            <div class="form-group">
+                <label class="field-label" for="fullname">Họ và tên</label>
+                <input class="field-input" id="fullname" name="fullname" type="text" autocomplete="name" aria-describedby="fullname-message">
+                <div class="field-message" id="fullname-message" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="field-label" for="email">Email</label>
+                <input class="field-input" id="email" name="email" type="email" autocomplete="email" aria-describedby="email-message">
+                <div class="field-message" id="email-message" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="field-label" for="password">Mật khẩu</label>
+                <input class="field-input" id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-message">
+                <div class="field-message" id="password-message" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="field-label" for="confirm-password">Xác nhận mật khẩu</label>
+                <input class="field-input" id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" aria-describedby="confirm-message">
+                <div class="field-message" id="confirm-message" aria-live="polite"></div>
+            </div>
+
+            <button class="submit-button" type="submit">Đăng ký</button>
+            <p class="form-success" id="form-success" role="status" hidden></p>
+        </form>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
