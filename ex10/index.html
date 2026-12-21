@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ với chúng tôi</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="page">
+        <article class="form-card">
+            <header class="form-header">
+                <h1>Liên hệ với chúng tôi</h1>
+                <p class="form-desc">Vui lòng điền thông tin bên dưới, chúng tôi sẽ phản hồi trong 24 giờ.</p>
+            </header>
+
+            <form class="contact-form" id="contact-form" novalidate>
+                <div class="form-body">
+                    <div class="row-2col">
+                        <div class="form-field">
+                            <label class="field-label" for="full-name">Họ và tên</label>
+                            <input class="form-control" type="text" id="full-name" name="full-name" placeholder="Nguyễn Văn An" autocomplete="name" aria-describedby="full-name-error" required>
+                            <p class="field-error" id="full-name-error" aria-live="polite"></p>
+                        </div>
+                        <div class="form-field">
+                            <label class="field-label" for="email">Email</label>
+                            <input class="form-control" type="email" id="email" name="email" placeholder="an.nv@tlu.edu.vn" autocomplete="email" aria-describedby="email-error" required>
+                            <p class="field-error" id="email-error" aria-live="polite"></p>
+                        </div>
+                    </div>
+
+                    <div class="row-2col">
+                        <div class="form-field">
+                            <label class="field-label" for="phone">Số điện thoại</label>
+                            <input class="form-control" type="tel" id="phone" name="phone" placeholder="0987 654 321" autocomplete="tel" aria-describedby="phone-error">
+                            <p class="field-error" id="phone-error" aria-live="polite"></p>
+                        </div>
+                        <div class="form-field">
+                            <label class="field-label" for="topic">Chủ đề</label>
+                            <select class="form-control" id="topic" name="topic">
+                                <option value="course">Hỏi về khóa học</option>
+                                <option value="support">Hỗ trợ kỹ thuật</option>
+                                <option value="other">Khác</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label" for="message">Nội dung</label>
+                        <textarea class="form-control" id="message" name="message" rows="4" placeholder="Em muốn hỏi về lịch nộp bài tập môn Lập trình Web ạ." aria-describedby="message-error" required></textarea>
+                        <p class="field-error" id="message-error" aria-live="polite"></p>
+                    </div>
+
+                    <label class="checkbox-row" for="agree">
+                        <input type="checkbox" id="agree" name="agree" checked>
+                        <span>Tôi đồng ý nhận email phản hồi.</span>
+                    </label>
+                </div>
+
+                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+
+                <footer class="form-actions">
+                    <button class="btn btn-primary" type="submit">Gửi liên hệ</button>
+                    <button class="btn btn-secondary" type="reset">Nhập lại</button>
+                </footer>
+            </form>
+        </article>
+    </main>
+
+    <script>
+        const form = document.getElementById('contact-form');
+        const statusBox = document.getElementById('form-status');
+
+        const fields = [
+            {
+                input: document.getElementById('full-name'),
+                error: document.getElementById('full-name-error'),
+                validate: (value) => value.trim().length >= 2,
+                message: 'Vui lòng nhập họ và tên (ít nhất 2 ký tự).'
+            },
+            {
+                input: document.getElementById('email'),
+                error: document.getElementById('email-error'),
+                validate: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()),
+                message: 'Vui lòng nhập địa chỉ email hợp lệ.'
+            },
+            {
+                input: document.getElementById('phone'),
+                error: document.getElementById('phone-error'),
+                validate: (value) => value.trim() === '' || /^[0-9+\s.-]{9,15}$/.test(value.trim()),
+                message: 'Số điện thoại chỉ gồm chữ số, khoảng trắng, dấu + hoặc dấu chấm (9-15 ký tự).'
+            },
+            {
+                input: document.getElementById('message'),
+                error: document.getElementById('message-error'),
+                validate: (value) => value.trim().length >= 10,
+                message: 'Vui lòng nhập nội dung (ít nhất 10 ký tự).'
+            }
+        ];
+
+        const setFieldState = (field, isValid) => {
+            field.input.classList.toggle('is-invalid', !isValid);
+            field.error.textContent = isValid ? '' : field.message;
+        };
+
+        const validateField = (field) => {
+            const isValid = field.validate(field.input.value);
+            setFieldState(field, isValid);
+            return isValid;
+        };
+
+        const clearFormState = () => {
+            fields.forEach((field) => setFieldState(field, true));
+            statusBox.textContent = '';
+            statusBox.className = 'form-status';
+        };
+
+        fields.forEach((field) => {
+            field.input.addEventListener('input', () => {
+                if (field.input.classList.contains('is-invalid')) {
+                    validateField(field);
+                }
+            });
+        });
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            const invalidFields = fields.filter((field) => !validateField(field));
+
+            if (invalidFields.length > 0) {
+                statusBox.textContent = 'Vui lòng kiểm tra lại các trường được đánh dấu đỏ.';
+                statusBox.className = 'form-status is-error';
+                invalidFields[0].input.focus();
+                return;
+            }
+
+            const senderName = fields[0].input.value.trim();
+            form.reset();
+            statusBox.textContent = `Cảm ơn ${senderName}! Chúng tôi đã nhận được liên hệ của bạn và sẽ phản hồi trong 24 giờ.`;
+            statusBox.className = 'form-status is-success';
+        });
+
+        form.addEventListener('reset', clearFormState);
+    </script>
+</body>
+</html>
