@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thư viện ảnh Việt Nam</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="gallery">
+        <header class="gallery-header">
+            <h1>Thư viện ảnh Việt Nam</h1>
+            <p class="gallery-desc">Bộ sưu tập 6 danh thắng tiêu biểu — minh họa thẻ figure / figcaption.</p>
+        </header>
+
+        <div class="gallery-grid">
+            <figure class="gallery-item" tabindex="0">
+                <img src="images/1-vinh-ha-long.jpg" alt="Vịnh Hạ Long với những đảo đá vôi phủ cây xanh và thuyền buồm trên mặt nước">
+                <figcaption>Hình 1. Vịnh Hạ Long</figcaption>
+            </figure>
+
+            <figure class="gallery-item" tabindex="0">
+                <img src="images/2-son-doong.jpg" alt="Hang Sơn Đoòng với vòm hang khổng lồ và rừng cây xanh dưới ánh sáng từ trần hang">
+                <figcaption>Hình 2. Hang Sơn Đoòng</figcaption>
+            </figure>
+
+            <figure class="gallery-item" tabindex="0">
+                <img src="images/3-thac-ban-gioc.jpg" alt="Thác Bản Giốc đổ xuống dòng nước xanh biếc giữa núi rừng">
+                <figcaption>Hình 3. Thác Bản Giốc</figcaption>
+            </figure>
+
+            <figure class="gallery-item" tabindex="0">
+                <img src="images/4-fansipan.jpg" alt="Đỉnh Fansipan nhô lên giữa biển mây trắng dưới ánh bình minh">
+                <figcaption>Hình 4. Fansipan</figcaption>
+            </figure>
+
+            <figure class="gallery-item" tabindex="0">
+                <img src="images/5-mekong.jpg" alt="Thuyền chở trái cây trên chợ nổi vùng Đồng bằng sông Cửu Long">
+                <figcaption>Hình 5. Đồng bằng sông Cửu Long</figcaption>
+            </figure>
+
+            <figure class="gallery-item" tabindex="0">
+                <img src="images/6-phong-nha.jpg" alt="Động Phong Nha với sông ngầm xanh trong, nhũ đá và những chiếc thuyền nhỏ">
+                <figcaption>Hình 6. Động Phong Nha</figcaption>
+            </figure>
+        </div>
+    </main>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Xem ảnh phóng to">
+        <figure class="lightbox-content">
+            <img class="lightbox-image" id="lightbox-image" src="images/1-vinh-ha-long.jpg" alt="">
+            <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+        </figure>
+        <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Đóng ảnh lớn">×</button>
+    </dialog>
+
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightbox-image');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const closeButton = document.getElementById('lightbox-close');
+
+        const openLightbox = (item) => {
+            const image = item.querySelector('img');
+            const caption = item.querySelector('figcaption');
+            lightboxImage.src = image.getAttribute('src');
+            lightboxImage.alt = image.alt;
+            lightboxCaption.textContent = caption.textContent;
+            lightbox.showModal();
+        };
+
+        document.querySelectorAll('.gallery-item').forEach((item) => {
+            item.addEventListener('click', () => openLightbox(item));
+            item.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openLightbox(item);
+                }
+            });
+        });
+
+        closeButton.addEventListener('click', () => lightbox.close());
+
+        lightbox.addEventListener('click', (event) => {
+            if (event.target === lightbox) {
+                lightbox.close();
+            }
+        });
+    </script>
+</body>
+</html>
