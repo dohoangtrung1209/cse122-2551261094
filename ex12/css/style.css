@@ -1,0 +1,180 @@
+:root {
+    --color-red: #c62828;
+    --color-blue: #1565c0;
+    --color-text: #333333;
+    --color-border: #cccccc;
+    --color-button: #536e7c;
+    --color-button-hover: #44596b;
+    --color-white: #ffffff;
+    --color-card: rgba(255, 255, 255, 0.94);
+    --color-page: #dfe9f3;
+    --radius-card: 10px;
+    --radius-form: 8px;
+    --radius-calendar: 6px;
+    --radius-control: 4px;
+    --shadow-card: 0 10px 26px rgba(31, 45, 61, 0.18);
+    --font-calendar: "Times New Roman", Times, serif;
+    --font-form: Arial, Helvetica, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    font-family: var(--font-calendar);
+    background-color: var(--color-page);
+    background-image: url("../images/Nen.gif");
+    background-repeat: repeat;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.page-frame {
+    width: 420px;
+    max-width: 100%;
+    padding: 22px 22px 26px;
+    background-color: var(--color-card);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+.calendar-block {
+    padding: 16px 14px 18px;
+    text-align: center;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-calendar);
+}
+
+.calendar-block .year {
+    font-size: 14px;
+    color: var(--color-red);
+}
+
+.calendar-block .month {
+    font-size: 18px;
+    color: var(--color-blue);
+}
+
+.calendar-block .day {
+    font-size: 52px;
+    font-weight: bold;
+    line-height: 1.1;
+    color: var(--color-red);
+}
+
+.calendar-block .weekday {
+    font-size: 18px;
+    color: var(--color-blue);
+}
+
+.greeting {
+    margin: 16px 0;
+    font-size: 17px;
+    font-style: italic;
+    text-align: center;
+    color: var(--color-red);
+}
+
+.calendar-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 10px 14px;
+    border: 2px solid var(--color-blue);
+    border-radius: var(--radius-form);
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.field label {
+    font-family: var(--font-form);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.field input {
+    width: 88px;
+    height: 30px;
+    padding: 4px 6px;
+    font-family: var(--font-form);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--color-text);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+}
+
+.field input:focus-visible,
+.print-button:focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
+}
+
+.print-button {
+    width: 54px;
+    padding: 6px 2px;
+    font-family: var(--font-form);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--color-white);
+    background-color: var(--color-button);
+    border: none;
+    border-radius: var(--radius-control);
+    cursor: pointer;
+}
+
+.print-button:hover {
+    background-color: var(--color-button-hover);
+}
+
+@media (max-width: 460px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .page-frame {
+        padding: 16px;
+    }
+
+    .calendar-form {
+        gap: 8px;
+        padding: 10px 8px 12px;
+    }
+
+    .field input {
+        width: 68px;
+    }
+
+    .print-button {
+        width: 50px;
+    }
+}
