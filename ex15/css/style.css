@@ -1,0 +1,151 @@
+:root {
+    --color-page: #e5e7eb;
+    --color-shell: #111827;
+    --color-display: #022c22;
+    --color-display-text: #4ade80;
+    --color-number: #25313f;
+    --color-operator: #0d6efd;
+    --color-clear: #dc2626;
+    --color-equals: #16a34a;
+    --color-key-text: #ffffff;
+    --shell-width: 320px;
+    --radius-shell: 16px;
+    --radius-display: 12px;
+    --radius-key: 10px;
+    --shadow-shell: 0 20px 50px rgba(0, 0, 0, 0.5);
+    --font-calculator: Arial, Helvetica, sans-serif;
+    --font-display: "Consolas", "Courier New", monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 32px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-page);
+    font-family: var(--font-calculator);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.calculator {
+    width: var(--shell-width);
+    max-width: 100%;
+    padding: 20px;
+    background-color: var(--color-shell);
+    border-radius: var(--radius-shell);
+    box-shadow: var(--shadow-shell);
+}
+
+.display-screen {
+    margin-bottom: 16px;
+    padding: 14px 16px;
+    background-color: var(--color-display);
+    color: var(--color-display-text);
+    font-family: var(--font-display);
+    text-align: right;
+    border-radius: var(--radius-display);
+}
+
+.expression {
+    min-height: 24px;
+    font-size: 16px;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+}
+
+.result {
+    min-height: 42px;
+    font-size: 34px;
+    font-weight: bold;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.key {
+    padding: 14px 0;
+    border: 0;
+    border-radius: var(--radius-key);
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--color-key-text);
+    background-color: var(--color-number);
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.08s ease;
+}
+
+.key:hover {
+    filter: brightness(1.15);
+}
+
+.key:active {
+    transform: scale(0.95);
+}
+
+.key:focus-visible {
+    outline: 2px solid var(--color-key-text);
+    outline-offset: 2px;
+}
+
+.key-number {
+    background-color: var(--color-number);
+}
+
+.key-operator {
+    background-color: var(--color-operator);
+}
+
+.key-clear {
+    background-color: var(--color-clear);
+}
+
+.key-equals {
+    background-color: var(--color-equals);
+}
+
+.key-wide {
+    grid-column: span 2;
+}
+
+@media (max-width: 360px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .calculator {
+        padding: 14px;
+    }
+
+    .keypad {
+        gap: 8px;
+    }
+
+    .key {
+        padding: 12px 0;
+        font-size: 16px;
+    }
+}
