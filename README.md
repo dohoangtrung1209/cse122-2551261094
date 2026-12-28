@@ -1,1 +1,206 @@
 # cse122-2551261094
+
+## Description
+
+Kho bài tập môn **Phát triển ứng dụng web (CSE122)** của sinh viên mã số **2551261094**.
+
+Mỗi thư mục `exNN` là một bài tập hoàn chỉnh, gồm trang HTML (`index.html`), tệp CSS bên ngoài (`css/style.css`), thư mục `images/` (nếu đề bài có sử dụng hình ảnh) và tệp `js/script.js` (nếu đề bài yêu cầu JavaScript). Toàn bộ tên thư mục và tệp đều viết bằng tiếng Anh, chữ thường, nối bằng dấu gạch ngang.
+
+## Structure
+
+```text
+cse122-2551261094/
+├── ex01/ ... ex09/          # các bài tập từ Bài 01 đến Bài 09
+├── ex10/                    # Bài 10: Trang biểu mẫu liên hệ khách hàng (HTML5 Form)
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css
+│   └── screenshots/
+│       └── ex10-contact-form.png
+├── ex11/                    # Bài 11: Thư viện ảnh danh thắng Việt Nam (figure / figcaption)
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css
+│   ├── images/              # 6 ảnh danh thắng
+│   └── screenshots/
+│       └── ex11-gallery.png
+├── ex12/                    # Bài 12: Ứng dụng in lịch tờ theo Ngày – Tháng – Năm
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── script.js        # tính thứ trong tuần, lời chào, xử lý submit
+│   ├── images/
+│   │   └── Nen.gif          # ảnh nền lặp
+│   └── screenshots/
+│       └── ex12-calendar.png
+├── ex13/                    # Bài 13: Đồng hồ số điện tử thời gian thực (setInterval)
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── script.js        # cập nhật HH:MM:SS và lời chào mỗi giây
+│   ├── images/              # 00.gif .. 09.gif (chữ số LED 7 thanh) và haicham.gif
+│   └── screenshots/
+│       └── ex13-clock.png
+├── ex14/                    # Bài 14: Trang chuyên đề "6 Kỳ quan thiên nhiên Việt Nam"
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── script.js        # kết xuất 6 thẻ kỳ quan từ mảng dữ liệu đối tượng
+│   ├── images/              # 1-vinh-ha-long.jpg .. 6-phong-nha.jpg
+│   └── screenshots/
+│       └── ex14-wonders.png
+├── ex15/                    # Bài 15: Ứng dụng Máy tính bỏ túi đơn giản (Calculator)
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── script.js        # bàn phím 4×5, tính biểu thức an toàn (không dùng eval)
+│   └── screenshots/
+│       └── ex15-calculator.png
+├── ex16/                    # Bài 16: Ứng dụng Quản lý danh sách việc cần làm (To-do List)
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── script.js        # quản lý mảng trạng thái công việc, thêm / xoá / đánh dấu hoàn thành, bộ đếm tự động
+│   └── screenshots/
+│       └── ex16-todo-list.png
+├── ex17/                    # Bài 17: Kiểm tra dữ liệu biểu mẫu bằng JavaScript (Form Validation)
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── script.js        # kiểm tra Họ tên / Email (regex) / Mật khẩu / Xác nhận mật khẩu, phản hồi viền xanh – đỏ
+│   └── screenshots/
+│       ├── ex17-form-validation.png
+│       └── ex17-form-validation-errors.png
+├── ex18/                    # Bài 18: Bài viết "Bông điên điển" & Danh sách ẩm thực 2 cột
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css        # bố cục báo giấy: Grid 2fr 1fr, drop cap, danh sách 2 cột
+│   ├── images/
+│   │   └── Diendien.jpg     # ảnh bông điên điển
+│   └── screenshots/
+│       └── ex18-bong-dien-dien.png
+├── ex19/                    # Bài 19: Trang địa danh "Mũi Né – Huyền bí và quyến rũ"
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css        # Grid 300px 1fr, tiêu đề vàng text-shadow kép, khung viền nét đứt, từ khoá đỏ
+│   ├── images/
+│   │   └── muine.jpg        # ảnh đồi cát Mũi Né
+│   └── screenshots/
+│       └── ex19-mui-ne.png
+├── ex20/                    # Bài 20: Phòng thí nghiệm hiệu ứng ảnh với CSS3 & SVG Filter
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css        # 13 hiệu ứng bằng filter / transform / SVG filter / mask, nút chọn thuần CSS (:checked)
+│   ├── images/
+│   │   └── hoahong.gif      # ảnh hoa hồng nền trong suốt
+│   └── screenshots/
+│       ├── ex20-filter-lab.png
+│       ├── ex20-effects-grid.png
+│       └── ex20-filter-lab-mobile.png
+├── ex21/                    # Bài 21: Bố cục cộng thông tin 4 vùng với CSS Grid Areas
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css        # grid-template-areas 4 vùng (banner / menu 200px / main 1fr / qc 160px), menu gradient, hộp vàng, @media gộp 1 cột
+│   ├── images/
+│   │   ├── LogoTT.gif       # logo TT nền trong suốt
+│   │   ├── Nen_banner.jpg   # ảnh nền banner đỏ
+│   │   ├── Qcao01.gif       # banner quảng cáo 1 (dọc)
+│   │   └── Qcao02.gif       # banner quảng cáo 2 (dọc)
+│   └── screenshots/
+│       ├── ex21-layout-desktop.png
+│       └── ex21-layout-mobile.png
+├── .gitignore
+└── README.md
+```
+
+| Bài | Nội dung |
+| --- | --- |
+| ex01 | Bốn mùa |
+| ex02 | Hành trình Trung Hoa |
+| ex03 | Vịnh Hạ Long – Kỳ quan thiên nhiên thế giới |
+| ex04 | Đà Nẵng – Thành phố đáng sống |
+| ex05 | Công ty Hoa tươi Nhân Ái |
+| ex06 | Các món ngon Hà Nội |
+| ex07 | Chương trình khuyến mãi dầu gội Double Rich |
+| ex08 | Ai? Cái gì? Ở đâu? ... |
+| ex09 | Hồ sơ cá nhân – Nguyễn Văn An (CV Online) |
+| ex10 | Liên hệ với chúng tôi (HTML5 Form) |
+| ex11 | Thư viện ảnh danh thắng Việt Nam (figure / figcaption) |
+| ex12 | Ứng dụng in lịch tờ theo Ngày – Tháng – Năm |
+| ex13 | Đồng hồ số điện tử thời gian thực (setInterval) |
+| ex14 | Trang chuyên đề "6 Kỳ quan thiên nhiên Việt Nam" (render thẻ từ mảng JS + CSS Grid) |
+| ex15 | Ứng dụng Máy tính bỏ túi đơn giản – Calculator (Grid 4×5, tính biểu thức an toàn) |
+| ex16 | Ứng dụng Quản lý danh sách việc cần làm – To-do List (thêm / xoá / đánh dấu hoàn thành, bộ đếm tự động) |
+| ex17 | Kiểm tra dữ liệu biểu mẫu bằng JavaScript – Form Validation (đăng ký tài khoản, viền xanh / đỏ, thông báo lỗi cụ thể) |
+| ex18 | Bài viết "Bông điên điển" & Danh sách ẩm thực 2 cột (Grid 2fr 1fr, drop cap `::first-letter`, `columns: 2`) |
+| ex19 | Trang địa danh "Mũi Né – Huyền bí và quyến rũ" (Grid 300px 1fr, tiêu đề vàng bóng đổ kép, khung `2px dashed`, tô đỏ từ khoá địa danh) |
+| ex20 | Phòng thí nghiệm hiệu ứng ảnh với CSS3 & SVG Filter (13 hiệu ứng Gray, Xray, Invert, FlipH, FlipV, Glow, Shadow, Bold Shadow, DropShadow, Blur, Wave, Mask, Alpha; chữ ánh kim `background-clip: text`, chọn nút thuần CSS bằng `:checked ~`) |
+| ex21 | Hệ thống bài tập Lập trình Web – Bố cục cộng thông tin 4 vùng với CSS Grid Areas (banner `#C62828` kéo dài 3 cột, menu dọc 200px chuyển sắc `#C62828 → #8E0000`, nội dung chính `1fr` có hộp vàng `#FFE082` và khung nội dung, cột quảng cáo 160px; `@media (max-width: 768px)` gộp về 1 cột) |
+
+## Usage
+
+1. Mở thư mục `exNN` tương ứng với bài muốn xem.
+2. Mở tệp `index.html` bằng trình duyệt (Chrome, Edge, Firefox, ...) hoặc dùng tiện ích **Live Server** trong VS Code.
+3. Với Bài 10, bấm **Gửi liên hệ** khi để trống ô bắt buộc để xem thông báo lỗi, hoặc nhập đầy đủ thông tin để xem thông báo gửi thành công; nút **Nhập lại** xóa nội dung và thông báo.
+4. Với Bài 11, bấm vào một ảnh để mở ảnh phóng to kèm chú thích; bấm nút **×**, phím `Esc` hoặc bấm ra ngoài để đóng.
+5. Với Bài 12, trang tự điền ngày hiện tại; nhập **Ngày / Tháng / Năm** rồi bấm **In lịch** để tờ lịch và thứ trong tuần cập nhật ngay mà không tải lại trang. Dòng chào tự đổi theo giờ hệ thống: sáng (trước 12h), chiều (12h–17h), tối (từ 18h).
+6. Với Bài 13, mở trang là đồng hồ LED chạy theo giờ hệ thống dạng `hh:mm:ss`; hai dấu hai chấm nhấp nháy mỗi giây và lời chào bên dưới tự đổi theo buổi (sáng / chiều / tối).
+7. Với Bài 14, mở trang là dải tiêu đề xanh lá – chữ vàng, đoạn dẫn nhập in nghiêng và lưới 3 cột × 2 hàng gồm 6 thẻ kỳ quan được JavaScript kết xuất từ mảng dữ liệu; thu hẹp cửa sổ trình duyệt để xem lưới tự chuyển còn 2 cột rồi 1 cột.
+8. Với Bài 15, bấm các phím số và phép tính để nhập biểu thức: dòng trên hiển thị biểu thức đang nhập (ví dụ `12 + 8 × 3`), dòng dưới hiển thị kết quả ngay khi biểu thức hợp lệ (ví dụ `36`); bấm **=** để chốt kết quả, **C** để xóa sạch. Nút **( )** tự mở/đóng ngoặc hợp lệ, nút **%** đổi số phía trước thành phần trăm (vd `200 × 10% = 20`).
+9. Với Bài 16, nhập tên công việc vào ô nhập rồi bấm **Thêm** hoặc nhấn `Enter` để thêm việc mới (ô nhập tự xoá trắng); bấm vào dòng công việc hoặc ô vuông bên trái để bật / tắt trạng thái hoàn thành (ô vuông tô tím, chữ gạch ngang chuyển màu xám); bấm **Xoá** để xoá công việc khỏi danh sách. Dòng "Còn X việc chưa hoàn thành" ở chân danh sách tự cập nhật sau mỗi thao tác thêm, xoá hoặc đánh dấu.
+10. Với Bài 17, nhập lần lượt **Họ và tên** (tối thiểu 2 ký tự), **Email** (đúng dạng `ten@tenmien`, ví dụ `an.nv@tlu.edu.vn`), **Mật khẩu** (tối thiểu 6 ký tự) và **Xác nhận mật khẩu** (trùng khớp ô Mật khẩu). Ngay khi gõ, mỗi ô tự kiểm tra: hợp lệ thì viền xanh lá `#16a34a` kèm dòng "✓ Hợp lệ"; chưa hợp lệ thì viền đỏ `#dc2626`, nền hồng nhạt kèm dòng "✗ Lý do lỗi cụ thể". Bấm **Đăng ký** sẽ kiểm tra toàn bộ biểu mẫu, báo lỗi ở mọi ô sai và đưa con trỏ tới ô sai đầu tiên; nếu tất cả hợp lệ sẽ hiện thông báo đăng ký thành công.
+11. Với Bài 18, mở trang là bài viết theo bố cục báo giấy với phông chữ có chân (Times New Roman): tiêu đề cam đậm "Bông điên điển" kèm dòng phụ "Món ngon mùa nước nổi", đoạn văn bên trái có chữ cái đầu **M** in hoa màu cam cỡ lớn (drop cap) chiếm 2 dòng, ảnh bông điên điển nằm ở cột phải. Bên dưới là khung "Hương vị miền Nam" viền xanh lá, chữ nghiêng đậm, danh sách 7 món chia 2 cột (4 trái / 3 phải). Thu hẹp cửa sổ trình duyệt để xem ảnh tự xuống dưới đoạn văn và danh sách chuyển còn 1 cột trên điện thoại.
+12. Với Bài 19, mở trang là bố cục 2 cột: cột trái (300px) là ảnh đồi cát Mũi Né bo góc 8px có bóng đổ; cột phải gồm tiêu đề "Mũi Né – Huyền bí và quyến rũ" màu vàng đồng có bóng đổ nổi khối và khung viền nét đứt màu cam bo góc 8px chứa 2 đoạn văn giới thiệu, trong đó các từ khoá địa danh **Phan Thiết** và **Hòn Rơm** được tô đỏ in đậm. Thu hẹp cửa sổ trình duyệt dưới 720px để ảnh tự xuống trên, tiêu đề và khung văn bản về 1 cột.
+13. Với Bài 20, mở trang là khung trưng bày nền tối `#1c2226` bo góc 12px chứa ảnh hoa hồng `images/hoahong.gif` (nền trong suốt) và dòng chữ nghệ thuật "Special For You" in nghiêng màu vàng ánh kim chuyển sắc; mặc định nút **Gray** được chọn (nền xanh `#0d6efd`, ảnh `grayscale(1)`). Bấm lần lượt 13 nút **Gray · Xray · Invert · FlipH · FlipV · Glow · Shadow · Bold Shadow · DropShadow · Blur · Wave · Mask · Alpha** để xem ảnh chuyển ngay sang hiệu ứng tương ứng với chuyển động mượt (`transition`): Xray = âm bản trắng đen, FlipH / FlipV = lật ngang / dọc, Glow = quầng sáng vàng, các nút Shadow = bóng đổ, Blur = làm mờ, Wave = gợn sóng bằng SVG filter, Mask = mặt nạ mờ dần quanh viền ảnh, Alpha = giảm độ mờ đục. Thu hẹp cửa sổ trình duyệt để xem khung và các nút tự co, xuống dòng gọn gàng.
+14. Với Bài 21, mở trang là bố cục cộng thông tin 4 vùng dựng bằng `grid-template-areas`: trên cùng là banner đỏ `#C62828` có ảnh nền `Nen_banner.jpg`, logo `LogoTT.gif` bên trái và tiêu đề "Hệ thống bài tập Lập trình Web"; bên trái là menu dọc rộng 200px nền chuyển sắc đỏ có 4 liên kết (Ngôn ngữ HTML, Ngôn ngữ JavaScript, Các đối tượng trong JavaScript, CSS và bố cục hiện đại); ở giữa là vùng nội dung chính rộng `1fr` gồm tiêu đề "Bài tập HTML cơ bản", hộp vàng `#FFE082` chứa menu con nằm ngang (Đảo chuỗi, Phân tích chuỗi, Tìm và thay thế) và khung nội dung có viền; bên phải là cột quảng cáo rộng 160px xếp dọc `Qcao01.gif` và `Qcao02.gif`. Thu hẹp cửa sổ trình duyệt dưới 768px để 4 vùng tự gộp về 1 cột theo thứ tự banner → menu → nội dung → quảng cáo.
+
+## Result
+
+![Kết quả Bài 10 - Biểu mẫu liên hệ khách hàng](ex10/screenshots/ex10-contact-form.png)
+
+![Kết quả Bài 11 - Thư viện ảnh danh thắng Việt Nam](ex11/screenshots/ex11-gallery.png)
+
+![Kết quả Bài 12 - Ứng dụng in lịch tờ theo Ngày – Tháng – Năm](ex12/screenshots/ex12-calendar.png)
+
+![Kết quả Bài 13 - Đồng hồ số điện tử thời gian thực](ex13/screenshots/ex13-clock.png)
+
+![Kết quả Bài 14 - Trang chuyên đề "6 Kỳ quan thiên nhiên Việt Nam"](ex14/screenshots/ex14-wonders.png)
+
+![Kết quả Bài 15 - Ứng dụng Máy tính bỏ túi đơn giản (Calculator)](ex15/screenshots/ex15-calculator.png)
+
+![Kết quả Bài 16 - Ứng dụng Quản lý danh sách việc cần làm (To-do List)](ex16/screenshots/ex16-todo-list.png)
+
+![Kết quả Bài 17 - Kiểm tra dữ liệu biểu mẫu (trạng thái hợp lệ)](ex17/screenshots/ex17-form-validation.png)
+
+![Kết quả Bài 17 - Kiểm tra dữ liệu biểu mẫu (trạng thái báo lỗi)](ex17/screenshots/ex17-form-validation-errors.png)
+
+![Kết quả Bài 18 - Bài viết "Bông điên điển" & Danh sách ẩm thực 2 cột](ex18/screenshots/ex18-bong-dien-dien.png)
+
+![Kết quả Bài 19 - Trang địa danh "Mũi Né – Huyền bí và quyến rũ"](ex19/screenshots/ex19-mui-ne.png)
+
+![Kết quả Bài 20 - Phòng thí nghiệm hiệu ứng ảnh (trạng thái mặc định Gray)](ex20/screenshots/ex20-filter-lab.png)
+
+![Kết quả Bài 20 - Thử nghiệm đủ 13 hiệu ứng ảnh](ex20/screenshots/ex20-effects-grid.png)
+
+![Kết quả Bài 20 - Giao diện trên điện thoại (390px)](ex20/screenshots/ex20-filter-lab-mobile.png)
+
+![Kết quả Bài 21 - Bố cục cộng thông tin 4 vùng (máy tính)](ex21/screenshots/ex21-layout-desktop.png)
+
+![Kết quả Bài 21 - Giao diện trên điện thoại (390px, gộp về 1 cột)](ex21/screenshots/ex21-layout-mobile.png)
+
+## Technologies
+
+- **HTML5**: thẻ ngữ nghĩa (`main`, `article`, `section`, `aside`, `header`, `footer`, `figure`, `figcaption`, `dialog`, `form`, `label`, `input`, `select`, `textarea`, `button`, `ul`, `li`, `strong`); Bài 20 thêm SVG nhúng (`svg`, `defs`, `filter`, `feTurbulence`, `feDisplacementMap`) để định nghĩa bộ lọc gợn sóng `#song`; Bài 21 dùng đúng cấu trúc 4 vùng của đề: `<header class="banner">`, `<nav class="menu-doc">` (4 liên kết trực tiếp), `<main>` (chứa `h2`, menu con `.hop-vang` và `<section class="khung-nd">`), `<aside class="quang-cao">` (2 ảnh quảng cáo có `alt`), tiêu đề đi từ `h1` (banner) xuống `h2` (nội dung), kèm `aria-label` cho các vùng điều hướng/quảng cáo.
+- **CSS3**: Grid, Flexbox, `object-fit: cover`, biến CSS khai báo trong `:root`, `@media` query cho giao diện responsive, `@keyframes` cho hiệu ứng nhấp nháy dấu hai chấm (Bài 13); Bài 14 dùng CSS Grid `repeat(3, 1fr)` với `gap`, viền dưới ảnh `border-bottom: 3px solid #2E7D32` và viền bo góc thẻ; Bài 15 dùng CSS Grid `repeat(4, 1fr)` cho bàn phím, nút `0` kéo dài 2 cột bằng `grid-column: span 2`, màn hình phông `monospace` căn phải với kết quả cỡ `34px`, `box-shadow` cho vỏ máy và `:hover`/`:active` tạo phản hồi khi bấm phím; Bài 16 dùng Flexbox cho thanh nhập liệu và từng dòng công việc, ô đánh dấu vuông bo góc tự vẽ bằng `appearance: none` kết hợp `border-radius` (viền tím nhạt `#c4b5fd`, khi hoàn thành tô nền tím `#6d28d9`), viền dưới `1px dashed #ede9fe` phân tách các dòng, `box-shadow` cho khung ứng dụng và `@media (max-width: 520px)` cho giao diện điện thoại; Bài 17 dùng biến CSS cho bảng màu kem cam – trắng (`#fff7ed`, `#c2410c`, `#dc2626`, `#16a34a`), lớp trạng thái `.field-input.invalid` / `.field-input.valid` đổi viền `2px` và nền ô nhập (`#fef2f2` / `#ffffff`), dòng thông báo `.field-message.error` / `.field-message.success`, nút Đăng ký rộng 100% bo góc 8px, `transition` cho viền/nền mượt và `@media (max-width: 520px)`; Bài 18 dùng phông chữ có chân `"Times New Roman", Times, serif` cho cả trang, CSS Grid `grid-template-columns: 2fr 1fr; gap: 24px` đặt đoạn văn bên trái – ảnh bên phải, `::first-letter` kết hợp `float: left`, `font-size: 3rem`, `color: #E65100` để tạo chữ cái đầu lớn (drop cap) chiếm 2 dòng chỉ cho đoạn đầu tiên, `h1 span` chuyển thành khối `display: block` cỡ `0.6em` làm dòng phụ đề, ảnh `border-radius: 8px`, khung `aside` nền xanh nhạt `#f4fbf4` viền `2px solid #2E7D32` bo góc 8px, tiêu đề phụ `font-style: italic` màu xanh `#2E7D32` và danh sách `columns: 2; column-gap: 24px` tự chia 7 mục thành 2 cột; `@media (max-width: 640px)` chuyển lưới về 1 cột, `@media (max-width: 420px)` chuyển danh sách về 1 cột trên điện thoại; Bài 19 dùng CSS Grid `grid-template-columns: 300px 1fr; gap: 24px` (ảnh trái cố định 300px – chữ phải co giãn), ảnh `border-radius: 8px` kèm `box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22)`, tiêu đề `color: #C9A227; font-size: 28px` với bóng đổ kép `text-shadow: 2px 2px 3px rgba(120, 84, 8, 0.5), 0 4px 10px rgba(201, 162, 39, 0.35)`, khung nội dung `border: 2px dashed #E07B00; border-radius: 8px; padding: 20px` và lớp `.place-keyword` tô đỏ đậm `#C62828` cho từ khoá địa danh; `@media (max-width: 720px)` chuyển lưới về 1 cột, ảnh canh giữa tối đa 300px; Bài 20 dùng chuỗi `filter` CSS3 (`grayscale`, `invert`, `contrast`, `brightness`, `blur`, `opacity`, `drop-shadow` hai lớp) ghép với `transform: scaleX()/scaleY()` và điều khiển từng hiệu ứng bằng biến CSS (`--fx-gray`, `--fx-invert`, `--fx-blur`, `--fx-shadow`…) để `transition: filter, transform` chuyển động mượt giữa các hiệu ứng; hiệu ứng Wave gọi bộ lọc SVG `filter: url(#song)` gồm `feTurbulence` (nhiễu fractal) + `feDisplacementMap` (kéo giãn điểm ảnh theo nhiễu) tạo gợn sóng; hiệu ứng Mask dùng `mask-image: -webkit-mask-image: radial-gradient(...)` làm mờ dần quanh viền ảnh; chữ "Special For You" ánh kim dùng `linear-gradient` kết hợp `background-clip: text` + `-webkit-background-clip: text` + `color: transparent`; tương tác 13 nút làm hoàn toàn bằng CSS: các `<input type="radio">` ẩn (`.effect-radio`) giữ trạng thái, `<label for="...">` đóng vai nút bấm, bộ chọn `#fx-x:checked ~ .showcase-frame .showcase-image` đổi hiệu ứng ảnh và `#fx-x:checked ~ .control-bar label[for="fx-x"]` tô nền xanh `#0d6efd` cho nút đang chọn, kèm `:focus-visible` cho bàn phím; `@media (max-width: 520px)` và `@media (max-width: 380px)` thu nhỏ khung, chữ và nút trên điện thoại; Bài 21 dùng CSS Grid Areas: `.khung-4-vung` khai báo `grid-template-columns: 200px 1fr 160px` và `grid-template-areas: "banner banner banner" "menu main qc"` với `min-height: 100vh` để menu kéo dài hết màn hình, banner nền `#C62828` phủ ảnh `Nen_banner.jpg` (`background-size: cover`) và dàn bằng Flexbox (`display: flex; align-items: center; gap: 16px`), menu nền `linear-gradient(180deg, #c62828, #8e0000)` với mỗi liên kết `display: block` có `border-bottom` mờ, hộp vàng `.hop-vang` nền `#FFE082` dàn ngang bằng Flexbox và dấu "•" vẽ bằng `::before`, khung nội dung `.khung-nd` viền `1px solid #d9d9d9` bo góc 8px, cột quảng cáo `aside.quang-cao` dùng `flex-direction: column; gap: 14px`, kèm `:focus-visible` cho liên kết, `@media (max-width: 768px)` gộp 4 vùng về 1 cột (`grid-template-areas: "banner" "menu" "main" "qc"`), `@media (prefers-reduced-motion: reduce)` tắt transition và `@media (prefers-color-scheme: dark)` đổi màu nền trang; tên lớp CSS giữ đúng theo bảng đặc tả của đề (`.khung-4-vung`, `.banner`, `.menu-doc`, `.quang-cao`, `.hop-vang`, `.khung-nd`) và đặt thêm lớp tiếng Anh song song (`layout-grid`, `side-menu`, `ad-column`, `yellow-box`, `content-box`).
+- **JavaScript (ES6+)**: `const`/`let`, arrow function, `addEventListener` để kiểm tra biểu mẫu (Bài 10), mở ảnh phóng to bằng thẻ `<dialog>` (Bài 11); với Bài 12, toàn bộ mã đặt trong `js/script.js`, dùng đối tượng `new Date(year, monthIndex, day)`, bộ định dạng bản địa `Intl.DateTimeFormat('vi-VN', { weekday: 'long' })`, `event.preventDefault()` để chặn tải lại trang và cập nhật tờ lịch, lời chào theo giờ thực tế; với Bài 13, tách chữ số hàng chục `Math.floor(n / 10)` và hàng đơn vị `n % 10` để ánh xạ sang ảnh `00.gif`–`09.gif`, dùng `setInterval(capNhat, 1000)` để đồng hồ tự nhảy mỗi giây kèm lời chào theo giờ hệ thống; với Bài 14, lưu 6 kỳ quan trong mảng đối tượng (`name`, `image`, `description`), dùng `document.getElementById` lấy lưới và `map()` kết hợp template literal, `join('')` để kết xuất 6 thẻ `<article>` vào `innerHTML`; với Bài 15, kết xuất bàn phím từ mảng đối tượng phím, ủy quyền sự kiện `click` trên `.keypad` bằng `event.target.closest('.key')`, và tự viết bộ phân tích biểu thức an toàn không dùng `eval`: `tokenize()` tách số/phép tính/ngoặc, các hàm đệ quy `parseExpression` → `parseTerm` → `parseUnary` → `parsePostfix` → `parsePrimary` xử lý đúng thứ tự ưu tiên (ngoặc → nhân/chia → cộng/trừ), hỗ trợ `%` và dấu âm, ném lỗi khi chia cho 0 hoặc biểu thức chưa hoàn chỉnh; với Bài 16, mảng trạng thái `tasks` (mỗi phần tử `{ name, done }`) được kết xuất lại sau mỗi thao tác bằng `map()` + template literal + `join('')`, hàm `escapeHtml()` mã hoá ký tự đặc biệt trước khi gán `innerHTML` để chống XSS; biểu mẫu lắng nghe sự kiện `submit` (bắt cả nút **Thêm** lẫn phím `Enter`, `event.preventDefault()` để không tải lại trang), danh sách dùng ủy quyền sự kiện `click` với `event.target.closest('.task-item')` và `.closest('.delete-button')` để phân biệt xoá hay đổi trạng thái, bộ đếm dùng `tasks.filter((task) => !task.done).length`; với Bài 17, mỗi trường có đối tượng cấu hình `{ input, message, validate }` với hàm `validate` trả về chuỗi lỗi hoặc rỗng; Email được kiểm tra bằng biểu thức chính quy `EMAIL_PATTERN` kèm các nhánh chẩn đoán lỗi cụ thể (thiếu `@`, thiếu tên đăng nhập, thiếu tên miền…); sự kiện `input` kiểm tra ngay khi người dùng gõ (và kiểm tra lại ô Xác nhận mật khẩu khi ô Mật khẩu thay đổi), sự kiện `submit` của form với `event.preventDefault()` kiểm tra toàn bộ, `focus()` ô lỗi đầu tiên và hiện thông báo đăng ký thành công khi hợp lệ; phản hồi trực quan bằng `classList.toggle('valid' / 'invalid', ...)` và `textContent` chứa `✓` / `✗`. Riêng Bài 18, Bài 19, Bài 20 và Bài 21 không sử dụng JavaScript (đề chỉ yêu cầu HTML + CSS nên các thư mục `ex18/`, `ex19/`, `ex20/`, `ex21/` không có `js/script.js`; với Bài 20, phần tương tác 13 nút được xử lý hoàn toàn bằng CSS như đã nêu ở trên).
+
+## Author
+
+- Sinh viên mã số: 2551261094
+- Môn học: Phát triển ứng dụng web (CSE122)
