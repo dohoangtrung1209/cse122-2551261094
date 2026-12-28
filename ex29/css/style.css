@@ -1,0 +1,6 @@
+/* ===== Bài 29: Bảng dữ liệu sinh viên & Phân trang (Bootstrap 6) ===== */
+
+/* Giữ nhãn cột trên một dòng để đầu bảng gọn và .table-responsive cuộn ngang trên màn hình hẹp */
+.table th {
+  white-space: nowrap;
+}

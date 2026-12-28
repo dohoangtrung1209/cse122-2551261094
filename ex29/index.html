@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng kết quả học tập</title>
+  <!-- Bootstrap 6 (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <!-- CSS riêng của bài -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- JS của Bootstrap 6 nạp dạng module -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="bg-1 py-7">
+  <main class="container">
+    <div class="card shadow-sm">
+      <div class="card-body p-7">
+        <!-- 1. Thanh tiêu đề & huy hiệu học kỳ -->
+        <div class="d-flex justify-content-between align-items-center mb-5">
+          <h4 class="fw-bold mb-0">Bảng kết quả học tập</h4>
+          <span class="badge badge-lg theme-primary">Học kỳ 2 - 2026</span>
+        </div>
+
+        <!-- 2. Bảng dữ liệu đáp ứng -->
+        <div class="table-responsive">
+          <table class="table table-striped table-hover align-middle">
+            <thead data-bs-theme="dark">
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Mã SV</th>
+                <th scope="col">Họ và tên</th>
+                <th scope="col">Lớp</th>
+                <th scope="col">Điểm TB</th>
+                <th scope="col">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>2251172001</td>
+                <td>Nguyễn Văn An</td>
+                <td>64KTPM1</td>
+                <td>8.6</td>
+                <td><span class="badge theme-success">Đạt</span></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>2251172002</td>
+                <td>Trần Thị Bình</td>
+                <td>64KTPM1</td>
+                <td>7.9</td>
+                <td><span class="badge theme-success">Đạt</span></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>2251172003</td>
+                <td>Lê Hoàng Cường</td>
+                <td>64KTPM2</td>
+                <td>6.5</td>
+                <td><span class="badge theme-success">Đạt</span></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>2251172004</td>
+                <td>Phạm Minh Dũng</td>
+                <td>64KTPM2</td>
+                <td>4.2</td>
+                <td><span class="badge theme-warning">Thi lại</span></td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>2251172005</td>
+                <td>Hoàng Thu Hà</td>
+                <td>64CNTT1</td>
+                <td>9.1</td>
+                <td><span class="badge theme-success">Đạt</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 3. Thanh phân trang -->
+        <nav aria-label="Phân trang kết quả học tập">
+          <ul class="pagination justify-content-center mb-0">
+            <li class="page-item disabled"><a class="page-link" href="#" aria-disabled="true" tabindex="-1">Trước</a></li>
+            <li class="page-item active"><a class="page-link" href="#" aria-current="page">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">Sau</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    const pager = document.querySelector('.pagination');
+    const items = [...pager.querySelectorAll('.page-item')];
+    const prev = items[0];
+    const next = items[items.length - 1];
+    const pages = items.slice(1, -1);
+    let current = 1;
+
+    function show(n) {
+      current = Math.min(Math.max(n, 1), pages.length);
+      pages.forEach((item, i) => {
+        const on = i + 1 === current;
+        item.classList.toggle('active', on);
+        const link = item.querySelector('.page-link');
+        if (on) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      for (const [item, off] of [[prev, current === 1], [next, current === pages.length]]) {
+        item.classList.toggle('disabled', off);
+        const link = item.querySelector('.page-link');
+        link.setAttribute('aria-disabled', String(off));
+        link.tabIndex = off ? -1 : 0;
+      }
+    }
+
+    pager.addEventListener('click', (event) => {
+      const link = event.target.closest('.page-link');
+      if (!link) return;
+      event.preventDefault();
+      const item = link.closest('.page-item');
+      if (item.classList.contains('disabled')) return;
+      if (item === prev) show(current - 1);
+      else if (item === next) show(current + 1);
+      else show(pages.indexOf(item) + 1);
+    });
+  </script>
+</body>
+</html>
