@@ -1,0 +1,149 @@
+/* ===== Bài 23: Thư viện ảnh nghệ thuật với hiệu ứng Hover Zoom ===== */
+
+:root {
+  --nen: #f4f7fc;
+  --chu: #1e293b;
+  --chu-phu: #64748b;
+  --nen-anh: #dbe3ee;
+  --chu-tren-anh: #ffffff;
+  --lop-phu-trong: transparent;
+  --lop-phu-den: rgba(0, 0, 0, 0.75);
+  --bong: 0 4px 14px rgba(15, 23, 42, 0.1);
+  --nhan: #2563eb;
+  --ban-kinh-anh: 12px;
+  --thoi-gian-zoom: 0.4s ease;
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Tự đổi bảng màu khi hệ điều hành / trình duyệt đang ở chế độ tối */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nen: #0f172a;
+    --chu: #e2e8f0;
+    --chu-phu: #94a3b8;
+    --nen-anh: #1e293b;
+    --bong: 0 4px 14px rgba(0, 0, 0, 0.45);
+    --nhan: #60a5fa;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--nen);
+  color: var(--chu);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.khung-trang {
+  max-width: 1032px;
+  margin: 0 auto;
+  padding: 36px 16px 44px;
+}
+
+.thanh-dau {
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.tieu-de {
+  margin: 0 0 6px;
+  color: var(--chu);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.mo-ta {
+  margin: 0;
+  color: var(--chu-phu);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Lưới 6 ô ảnh: 3 cột bằng nhau, khung tối đa 1000px */
+.luoi-anh {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Ô chứa ảnh: bo góc 12px, đổ bóng mềm, cắt phần ảnh tràn ra khi phóng to */
+.o-anh {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--ban-kinh-anh);
+  background-color: var(--nen-anh);
+  box-shadow: var(--bong);
+}
+
+/* Ảnh danh thắng: cao 180px, cắt đầy khung, mặc định hơi phóng 1.02 lần */
+.o-anh img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform var(--thoi-gian-zoom);
+}
+
+/* Rê chuột vào ô ảnh: ảnh phóng to 1.12 lần một cách mượt mà */
+.o-anh:hover img {
+  transform: scale(1.12);
+}
+
+/* Lớp phủ chú thích: chữ trắng trên nền gradient đen mờ ở đáy ô ảnh */
+.lop-phu {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 10px 14px;
+  color: var(--chu-tren-anh);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  background: linear-gradient(var(--lop-phu-trong), var(--lop-phu-den));
+}
+
+@media (max-width: 720px) {
+  .luoi-anh {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .khung-trang {
+    padding: 28px 14px 34px;
+  }
+
+  .thanh-dau {
+    margin-bottom: 18px;
+  }
+
+  .tieu-de {
+    font-size: 20px;
+  }
+
+  .mo-ta {
+    font-size: 13px;
+  }
+
+  .luoi-anh {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .o-anh img {
+    transition: none;
+  }
+}
