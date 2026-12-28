@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Bài 22: Chuyển đổi giao diện Sáng / Tối với CSS Variables & JS
+   - :root          -> bảng biến màu chế độ Sáng (mặc định)
+   - body.toi       -> ghi đè bảng biến màu chế độ Tối
+   - .cong-gat      -> nút gạt hình viên thuốc, chấm tròn ::after trượt bằng transform
+   - .the           -> thẻ nội dung bo góc 10px, padding 18px 20px, chuyển màu 0.3s
+   ========================================================================== */
+
+/* ---------- 1. Bảng biến màu: Chế độ Sáng (:root) ---------- */
+:root {
+    --nen: #ffffff;
+    --chu: #0f172a;
+    --the: #f1f5f9;
+    --vien: #e2e8f0;
+    --nhan: #2563eb;
+
+    --cham-gat: #ffffff;
+    --bong-the: 0 6px 18px rgba(15, 23, 42, 0.06);
+    --thoi-gian-mau: 0.3s ease;
+    --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- 2. Bảng biến màu: Chế độ Tối (ghi đè khi body có class .toi) ---------- */
+body.toi {
+    --nen: #0f172a;
+    --chu: #e2e8f0;
+    --the: #1e293b;
+    --vien: #334155;
+    --nhan: #60a5fa;
+
+    --bong-the: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- 3. Khung trang chung ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--nen);
+    color: var(--chu);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    transition: background-color var(--thoi-gian-mau), color var(--thoi-gian-mau);
+}
+
+.khung-trang {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px 32px;
+}
+
+/* ---------- 4. Thanh đầu trang (.thanh-dau) ---------- */
+.thanh-dau {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.tieu-de {
+    margin: 0;
+    color: var(--chu);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    transition: color var(--thoi-gian-mau);
+}
+
+/* ---------- 5. Nút gạt hình viên thuốc (.cong-gat) 64px x 32px ---------- */
+.cong-gat {
+    position: relative;
+    flex-shrink: 0;
+    width: 64px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--nhan);
+    cursor: pointer;
+    transition: background-color var(--thoi-gian-mau);
+}
+
+/* Chấm tròn trắng bên trong nút gạt */
+.cong-gat::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--cham-gat);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.35);
+    transition: transform var(--thoi-gian-mau);
+}
+
+/* Khi bật chế độ Tối: chấm tròn trượt sang phải */
+body.toi .cong-gat::after {
+    transform: translateX(32px);
+}
+
+.cong-gat:focus-visible {
+    outline: 3px solid var(--nhan);
+    outline-offset: 3px;
+}
+
+/* ---------- 6. Nội dung: 3 thẻ thông tin (.the) ---------- */
+.noi-dung {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.the {
+    padding: 18px 20px;
+    background-color: var(--the);
+    border: 1px solid var(--vien);
+    border-radius: 10px;
+    box-shadow: var(--bong-the);
+    transition: background-color var(--thoi-gian-mau), border-color var(--thoi-gian-mau), box-shadow var(--thoi-gian-mau);
+}
+
+.the h2 {
+    margin: 0 0 6px;
+    color: var(--nhan);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    transition: color var(--thoi-gian-mau);
+}
+
+.the p {
+    margin: 0;
+    color: var(--chu);
+    font-size: 14px;
+    line-height: 1.5;
+    transition: color var(--thoi-gian-mau);
+}
+
+/* ---------- 7. Dòng trạng thái hiện tại ở cuối trang ---------- */
+.trang-thai {
+    margin: 14px 0 0;
+    color: var(--chu);
+    font-size: 12px;
+    line-height: 1.5;
+    opacity: 0.72;
+    transition: color var(--thoi-gian-mau);
+}
+
+/* ---------- 8. Responsive: màn hình nhỏ ---------- */
+@media (max-width: 480px) {
+    .khung-trang {
+        padding: 20px 14px 26px;
+    }
+
+    .thanh-dau {
+        margin-bottom: 18px;
+    }
+
+    .tieu-de {
+        font-size: 19px;
+    }
+}
+
+/* ---------- 9. Tôn trọng cài đặt giảm chuyển động của người dùng ---------- */
+@media (prefers-reduced-motion: reduce) {
+    body,
+    .tieu-de,
+    .cong-gat,
+    .cong-gat::after,
+    .the,
+    .the h2,
+    .the p,
+    .trang-thai {
+        transition: none;
+    }
+}
