@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>CSE.TLU Travel — Khám phá Việt Nam | Bài 25</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="bg-1">
+  <nav class="navbar lg:navbar-expand bg-primary" data-bs-theme="dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#trang-chu">CSE.TLU Travel</a>
+      <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#menu" aria-controls="menu" aria-label="Mở menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <dialog class="drawer drawer-end" id="menu" aria-labelledby="menu-title">
+        <div class="drawer-header">
+          <h2 class="drawer-title" id="menu-title">Menu</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Đóng menu"></button>
+        </div>
+        <div class="drawer-body">
+          <ul class="nav navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#trang-chu">Trang chủ</a></li>
+            <li class="nav-item"><a class="nav-link" href="#diem-den">Điểm đến</a></li>
+            <li class="nav-item"><a class="nav-link" href="#lien-he">Liên hệ</a></li>
+          </ul>
+        </div>
+      </dialog>
+    </div>
+  </nav>
+
+  <main>
+    <section class="container py-7" id="trang-chu">
+      <div class="p-7 mb-7 bg-white rounded-5 shadow-sm">
+        <h1 class="fs-3xl fw-bold">Khám phá Việt Nam</h1>
+        <p class="fg-3 mb-0">Giao diện sử dụng Bootstrap Navbar và Grid 12 cột</p>
+      </div>
+    </section>
+
+    <section class="container" id="diem-den" aria-label="Điểm đến nổi bật">
+      <div class="row g-7">
+        <div class="md:col-4">
+          <article class="card h-100 shadow-sm">
+            <img class="card-img-top" src="images/1-vinh-ha-long.jpg" alt="Bãi biển Vịnh Hạ Long với hàng dừa xanh">
+            <div class="card-body">
+              <h5 class="card-title">Vịnh Hạ Long</h5>
+              <p class="card-text fg-3">Kỳ quan thiên nhiên thế giới với hàng nghìn đảo đá vôi.</p>
+              <a class="btn-outline theme-primary btn-sm align-self-start" href="https://vi.wikipedia.org/wiki/V%E1%BB%8Bnh_H%E1%BA%A1_Long" target="_blank" rel="noopener">Xem thêm</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="md:col-4">
+          <article class="card h-100 shadow-sm">
+            <img class="card-img-top" src="images/3-thac-ban-gioc.jpg" alt="Thác Bản Giốc đổ xuống dòng nước xanh giữa núi rừng">
+            <div class="card-body">
+              <h5 class="card-title">Thác Bản Giốc</h5>
+              <p class="card-text fg-3">Thác nước hùng vĩ bậc nhất vùng biên giới phía Bắc.</p>
+              <a class="btn-outline theme-primary btn-sm align-self-start" href="https://vi.wikipedia.org/wiki/Th%C3%A1c_B%E1%BA%A3n_Gi%E1%BB%91c" target="_blank" rel="noopener">Xem thêm</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="md:col-4">
+          <article class="card h-100 shadow-sm">
+            <img class="card-img-top" src="images/4-fansipan.jpg" alt="Biển mây trên đỉnh Fansipan">
+            <div class="card-body">
+              <h5 class="card-title">Đỉnh Fansipan</h5>
+              <p class="card-text fg-3">Nóc nhà Đông Dương giữa biển mây Tây Bắc.</p>
+              <a class="btn-outline theme-primary btn-sm align-self-start" href="https://vi.wikipedia.org/wiki/Phan_Si_P%C4%83ng" target="_blank" rel="noopener">Xem thêm</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-black fg-white text-center py-5 mt-7" id="lien-he">
+    <p class="mb-0">© 2026 CSE.TLU - Bootstrap 6</p>
+  </footer>
+</body>
+</html>

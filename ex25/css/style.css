@@ -1,0 +1,25 @@
+/* ===== Bài 25: Trang du lịch với Navbar & Grid (Bootstrap 6) ===== */
+
+/* Cuộn mượt khi bấm các liên kết neo trên thanh điều hướng */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ảnh đầu thẻ đồng chiều cao: 180px, cắt đầy khung để 3 ảnh luôn bằng nhau */
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+/* Bootstrap 6 tự chuyển tối theo hệ điều hành (light-dark). Riêng khối hero dùng
+   bg-white cố định theo đề nên giữ bộ màu sáng để chữ bên trong luôn tương phản */
+#trang-chu .bg-white {
+  color-scheme: light;
+  color: var(--bs-fg-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
