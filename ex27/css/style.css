@@ -1,0 +1,16 @@
+/* ===== Bài 27: Danh lam thắng cảnh – Card, Dialog & Accordion (Bootstrap 6) ===== */
+
+/* Ảnh bìa mỗi thẻ: cao 175px, phủ kín khung và không bị méo */
+.card-img-top {
+  height: 175px;
+  object-fit: cover;
+}
+
+/* Bootstrap 6 alpha.2 đã bỏ rule dựng sẵn cho 2 lớp này (chỉ giữ tên lớp trong khung Card) */
+.card-title {
+  font-weight: 600;
+}
+
+.card-text {
+  font-size: 1rem;
+}
