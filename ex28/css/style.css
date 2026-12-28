@@ -1,0 +1,17 @@
+/* ===== Bài 28: Trình chiếu ảnh Carousel & Tabs (Bootstrap 6) ===== */
+
+/* Giới hạn bề rộng nội dung trang theo đặc tả đề bài */
+.container {
+  max-width: 980px;
+}
+
+/* Ảnh trong các slide cao 360px, phủ kín khung và không bị méo */
+.carousel-item img {
+  height: 360px;
+  object-fit: cover;
+}
+
+/* Bootstrap 6 tự đặt màu chữ cho tiêu đề (--bs-heading-color) nên h5 phải thừa kế chữ trắng của hộp chú thích .fg-white */
+.carousel-item .fg-white h5 {
+  color: inherit;
+}
