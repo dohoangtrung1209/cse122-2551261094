@@ -1,0 +1,6 @@
+/* ===== Bài 26: Form đăng ký CLB Lập trình Web (Bootstrap 6) ===== */
+
+/* Giới hạn bề rộng thẻ biểu mẫu; canh giữa trang nhờ lớp .mx-auto của Bootstrap */
+.club-card {
+  max-width: 728px;
+}
