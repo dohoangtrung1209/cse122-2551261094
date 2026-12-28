@@ -1,0 +1,45 @@
+/* ===== Bài 30: Bảng điều khiển quản trị Admin Dashboard (Bootstrap 6) ===== */
+
+/* Sidebar cố định 230px; ép color-scheme light để bg-inverse luôn là nền tối (kể cả khi OS bật dark mode) */
+.sidebar {
+  width: 230px;
+  color-scheme: light;
+}
+
+/* v6 tô tiêu đề bằng --bs-heading-color nên h5 phải lấy lại màu chữ trắng kế thừa từ .fg-white */
+.sidebar h5 {
+  color: inherit;
+}
+
+/* Mục menu chưa chọn: hover/focus dùng nền xám đậm thay bg-1 để chữ trắng mờ không chìm trên nền sáng */
+.sidebar .nav-link:not(.active):hover,
+.sidebar .nav-link:not(.active):focus {
+  background-color: var(--bs-gray-800);
+}
+
+/* .card-header.bg-white luôn nền trắng nên giữ chữ tối khi OS bật dark mode */
+.card-header.bg-white {
+  color-scheme: light;
+  color: var(--bs-fg-black);
+}
+
+/* Thanh tiến độ cao 6px theo bảng thông số thiết kế */
+.progress {
+  --bs-progress-height: 6px;
+}
+
+/* Dưới breakpoint md (768px): sidebar thành thanh ngang phía trên, menu trải ngang để nội dung đủ chỗ */
+@media (max-width: 767.98px) {
+  .sidebar {
+    width: 100%;
+  }
+
+  .sidebar .nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sidebar .nav-link {
+    width: auto;
+  }
+}
